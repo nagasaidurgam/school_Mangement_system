@@ -6,6 +6,7 @@ const bcrypt = require("bcryptjs");
 exports.createStudent = async (req, res) => {
 try{
     //admin check 
+
      if(req.user.role !== 'admin'){
       return res.status(403).json({ msg: "Access denied" });
     }
@@ -24,8 +25,8 @@ try{
         message: "Email already exists"
     });
   }
-//hashing
 
+//hashing
   const hashed = await bcrypt.hash(password, 10);
 
   //insert user
@@ -105,6 +106,7 @@ exports.getStudentDetails = async (req, res) => {
         message: "Student not found"
     });
   }
+
 
   res.json(data);
 }catch (err) {
